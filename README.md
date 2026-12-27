@@ -1,4 +1,4 @@
-# Sharkord Plugin Example
+# Sharkord Poke Plugin
 
 A working plugin to start from: a chat command, a server action called from a
 React component, a setting, an event listener, persistent storage, a
