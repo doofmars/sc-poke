@@ -4,7 +4,7 @@
   "author": "DoofMars",
   "description": "Poke users to get their attention",
   "homepage": "https://github.com/doofmars/sc-poke",
-  "logo": "https://raw.githubusercontent.com/doofmars/sc-poke/refs/heads/main/poke.png",
+  "logo": "https://raw.githubusercontent.com/doofmars/sc-poke/refs/heads/main/poke.svg",
   "sdkVersion": 3,
   "version": "0.0.1"
 }
