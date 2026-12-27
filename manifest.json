@@ -1,10 +1,10 @@
 {
-  "id": "plugin-example",
-  "name": "Plugin Example",
-  "author": "Me",
-  "description": "This a Sharkord plugin example.",
-  "homepage": "https://some-page.com",
-  "logo": "https://placehold.co/100x100/white/black",
+  "id": "sc-poke",
+  "name": "Poke",
+  "author": "DoofMars",
+  "description": "Poke users to get their attention",
+  "homepage": "https://github.com/doofmars/sc-poke",
+  "logo": "https://raw.githubusercontent.com/doofmars/sc-poke/refs/heads/main/poke.png",
   "sdkVersion": 3,
   "version": "0.0.1"
 }
