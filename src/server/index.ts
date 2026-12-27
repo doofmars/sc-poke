@@ -1,97 +1,66 @@
 import {
-  type PluginContext,
-  type TUpgradeInfo,
-  type UnloadPluginContext,
-  type UpgradePluginContext,
+    type PluginContext,
+    type TUpgradeInfo,
+    type UnloadPluginContext,
+    type UpgradePluginContext,
 } from "@sharkord/plugin-sdk";
-import path from "path";
-import type { TPlugin, TRoll } from "../types";
+import type { TPoke, TPlugin } from "../types";
 
 const onLoad = async (ctx: PluginContext<TPlugin>) => {
-  ctx.logger.log("Plugin example loaded");
+    ctx.logger.log("Poke plugin loaded");
 
-  const settings = await ctx.settings.register([
-    {
-      key: "maxSides",
-      name: "Maximum sides",
-      description: "The largest die this plugin will roll.",
-      type: "number",
-      defaultValue: 20,
-    },
-  ] as const);
+    ctx.ui.enable();
 
-  const totalPath = path.join(ctx.dataPath, "total-rolls.txt");
+    ctx.permissions.register([
+        { key: "poke", name: "Poke users", defaultAccess: "everyone" },
+    ]);
 
-  const readTotal = async () => {
-    try {
-      const file = Bun.file(totalPath);
-      const text = await file.text();
+    ctx.actions.register({
+        requiresPermission: "poke",
+        name: "poke",
+        validate: (payload: unknown) => {
+            if (
+                typeof payload !== "object" ||
+                payload === null ||
+                typeof (payload as { userId?: unknown }).userId !== "number"
+            ) {
+                throw new Error("A valid user id is required.");
+            }
 
-      return Number(text) || 0;
-    } catch (error) {
-      return 0;
-    }
-  };
+            const userId = (payload as { userId: number }).userId;
+            if (!Number.isInteger(userId) || userId < 1) {
+                throw new Error("A valid user id is required.");
+            }
 
-  const roll = async (userId: number, sides: number): Promise<TRoll> => {
-    const max = Math.min(sides, settings.get("maxSides"));
-    const total = (await readTotal()) + 1;
+            return { userId };
+        },
+        executes: async (invoker, payload): Promise<TPoke> => {
+            if (payload.userId === invoker.userId) {
+                throw new Error("You cannot poke yourself.");
+            }
 
-    await Bun.write(totalPath, String(total));
+            const poke: TPoke = {
+                fromUserId: invoker.userId,
+                toUserId: payload.userId,
+            };
 
-    const result = {
-      userId,
-      total,
-      sides: max,
-      value: 1 + Math.floor(Math.random() * max),
-    };
+            ctx.push.toUser(payload.userId, poke);
+            await ctx.notifications.send(payload.userId, {
+                title: "Poke",
+                body: "You were poked!",
+            });
 
-    // every client of this plugin gets this, through `usePush` on the client
-    ctx.push.toAll(result);
-
-    return result;
-  };
-
-  // makes this plugin's components render. Pass a `{ [slot]: Permission }` map
-  // to only show a slot to users who hold that permission.
-  ctx.ui.enable();
-
-  ctx.events.on("user:joined", ({ username }) => {
-    ctx.logger.debug(`${username} joined`);
-  });
-
-  // one grant controls both the chat command and the button
-  ctx.permissions.register([
-    { key: "roll", name: "Roll dice", defaultAccess: "everyone" },
-  ]);
-
-  ctx.commands.register({
-    requiresPermission: "roll",
-    name: "roll",
-    description: "Rolls a die.",
-    args: [{ name: "sides", type: "number", required: true }],
-    executes: async (invoker, args) => {
-      const { value, sides } = await roll(invoker.userId, args.sides);
-
-      return `You rolled ${value} on a d${sides}.`;
-    },
-  });
-
-  // the same thing for your own UI: called from the client, runs here, so it
-  // can reach secrets, the filesystem, and the rest of `ctx`.
-  ctx.actions.register({
-    requiresPermission: "roll",
-    name: "roll",
-    executes: (invoker, payload) => roll(invoker.userId, payload.sides),
-  });
+            return poke;
+        },
+    });
 };
 
 const onUnload = (ctx: UnloadPluginContext) => {
-  ctx.logger.log("Plugin example unloaded");
+    ctx.logger.log("Plugin example unloaded");
 };
 
 const onUpgrade = (ctx: UpgradePluginContext, info: TUpgradeInfo) => {
-  ctx.logger.log(`Upgraded from ${info.previousVersion} to ${info.version}`);
+    ctx.logger.log(`Upgraded from ${info.previousVersion} to ${info.version}`);
 };
 
 export { onLoad, onUnload, onUpgrade };

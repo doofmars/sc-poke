@@ -5,6 +5,8 @@ Poke users to get their attention.
 This plugin adds notify user button to the user action popover row.
 By clicking the button the other user is notified via a popup message.
 
+The plugin exposes a `poke` permission, a typed `poke` server action, and
+targeted notifications. The user popover shows a Poke button for other users.
 
 > **Alpha.** The plugin SDK and its tooling are early and APIs change between
 > SDK versions. They are not on npm yet, `bun run setup` installs them from git.

@@ -1,5 +1,5 @@
 import type { TPluginComponentsMapBySlotId } from "@sharkord/plugin-sdk/client";
-import { Home } from "./home";
+import { PokeButton } from "./poke.tsx";
 import { PluginSlot } from "@sharkord/plugin-sdk";
 
 /**
@@ -7,7 +7,7 @@ import { PluginSlot } from "@sharkord/plugin-sdk";
  * several components in the same place. You cannot control the order, other plugins may render before or after you.
  */
 const components: TPluginComponentsMapBySlotId = {
-  [PluginSlot.USER_POPOVER]: [Home],
+    [PluginSlot.USER_POPOVER]: [PokeButton],
 };
 
 export { components };

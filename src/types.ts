@@ -1,12 +1,14 @@
-type TRoll = { userId: number; sides: number; value: number; total: number };
+type TPoke = {
+    fromUserId: number;
+    toUserId: number;
+};
 
 /**
  * Declares the contract between your plugin and Sharkord. Use this to have some type safety when calling actions, commands and receiving pushes.
  */
 type TPlugin = {
-  actions: { roll: { payload: { sides: number }; response: TRoll } };
-  commands: { roll: { args: { sides: number }; response: string } };
-  push: TRoll;
+    actions: { poke: { payload: { userId: number }; response: TPoke } };
+    push: TPoke;
 };
 
-export type { TRoll, TPlugin };
+export type { TPoke, TPlugin };
