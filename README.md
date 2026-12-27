@@ -1,8 +1,10 @@
 # Sharkord Poke Plugin
 
-A working plugin to start from: a chat command, a server action called from a
-React component, a setting, an event listener, persistent storage, a
-server-to-client push and a permission. Rename it and start deleting.
+Poke users to get their attention.
+
+This plugin adds notify user button to the user action popover row.
+By clicking the button the other user is notified via a popup message.
+
 
 > **Alpha.** The plugin SDK and its tooling are early and APIs change between
 > SDK versions. They are not on npm yet, `bun run setup` installs them from git.
