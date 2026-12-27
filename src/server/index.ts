@@ -39,12 +39,18 @@ const onLoad = async (ctx: PluginContext<TPlugin>) => {
                 throw new Error("You cannot poke yourself.");
             }
 
+            const recipient = await ctx.users.get(payload.userId);
+            if (!recipient) {
+                throw new Error("The user you tried to poke could not be found.");
+            }
+
             const poke: TPoke = {
                 fromUserId: invoker.userId,
                 toUserId: payload.userId,
             };
 
             ctx.push.toUser(payload.userId, poke);
+
             await ctx.notifications.send(payload.userId, {
                 title: "Poke",
                 body: "You were poked!",
@@ -56,7 +62,7 @@ const onLoad = async (ctx: PluginContext<TPlugin>) => {
 };
 
 const onUnload = (ctx: UnloadPluginContext) => {
-    ctx.logger.log("Plugin example unloaded");
+    ctx.logger.log("Poke plugin unloaded");
 };
 
 const onUpgrade = (ctx: UpgradePluginContext, info: TUpgradeInfo) => {

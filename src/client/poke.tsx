@@ -5,22 +5,11 @@ import {
     useStoreSelector,
     useToast,
 } from "@sharkord/plugin-sdk/client";
-import { memo, useCallback, type CSSProperties } from "react";
+import { memo, useCallback } from "react";
 import type { TPlugin, TPoke } from "../types";
+import { pokeIcon } from "./poke-icon";
 
 const callAction = createCallAction<TPlugin>();
-
-const buttonStyle: CSSProperties = {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    width: "100%",
-    padding: "6px 14px",
-    borderRadius: "var(--radius)",
-    background: "var(--primary)",
-    color: "var(--primary-foreground)",
-    cursor: "pointer",
-};
 
 const PokeButton = memo(({ userId }: { userId: number }) => {
     const canPoke = usePermission("poke");
@@ -48,15 +37,24 @@ const PokeButton = memo(({ userId }: { userId: number }) => {
     }, [toast, userId, users]);
 
     return (
-        <button
-            type="button"
-            style={buttonStyle}
-            onClick={onPoke}
-            disabled={!canPoke || userId === ownUserId}
-            aria-label="Poke user"
-        >
-            Poke
-        </button>
+        userId !== ownUserId && (
+            <button
+                type="button"
+                className="relative inline-flex items-center justify-center transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 outline-none shrink-0 pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] text-muted-foreground hover:text-foreground"
+                onClick={onPoke}
+                disabled={!canPoke}
+                aria-label="Poke user"
+                title="Poke user"
+                data-testid="user-popover-poke"
+            >
+                <img
+                    src={pokeIcon}
+                    alt=""
+                    aria-hidden="true"
+                    className="size-4"
+                />
+            </button>
+        )
     );
 });
 
