@@ -11,6 +11,18 @@ targeted notifications. The user popover shows a Poke button for other users.
 > **Alpha.** The plugin SDK and its tooling are early and APIs change between
 > SDK versions. They are not on npm yet, `bun run setup` installs them from git.
 
+## Roadmap
+
+- [ ] Settings
+  - Enable/Disable Sound
+  - Upload sound file 
+  - Set rate limit
+  - Eternal notifications 
+- [ ] Sound on poke
+- [ ] Rate limit for poke
+- [ ] Eternal notification
+- [ ] Block poke for offline users
+
 ## Quick start
 
 ```bash
